@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Notas</title>
+    <!-- Enlace correcto a la hoja de estilo usando archivos estáticos -->
+    <link rel="stylesheet" href="{% static 'notas/css/styles.css' %}">
+</head>
+<body>
+    <div class="carta">
+        <h1>
+            <!-- Mostrar el nombre del estudiante -->
+            {{ estudiante }}
+        </h1>
+
+        <h2>Curso:</h2>
+        <p>
+            <!-- Mostrar el nombre del curso -->
+             {{ curso }}
+        </p>
+
+        <h2>Notas registradas:</h2>
+        <p>
+            <!-- Mostrar la cantidad de notas -->
+             4 notas 
+        </p>
+        <p class="beca">
+             <!-- Aquí va el mensaje condicional -->
+              {% if tiene_beca == True %}
+              Estudiante con beneficio de beca
+              {% endif %}
+         </p>
+        <ul>
+            <!-- Recorrer y mostrar cada nota -->
+            {% for i in notas %}
+            <li>{{ i }} </li>
+            {% endfor %}     
+        </ul>
+    </div>
+</body>
+</html>
